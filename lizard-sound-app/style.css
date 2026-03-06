@@ -1,30 +1,82 @@
 * { box-sizing: border-box; }
+html, body { height: 100%; }
 body {
   margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: #0b0f14;
-  color: #e7ffef;
+  background: #f4efe6;
+  color: #171717;
   font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 }
-.app { text-align: center; padding: 24px; }
-h1 { margin: 0 0 14px; font-size: 28px; letter-spacing: 0.3px; }
-.hint { margin: 14px 0 0; opacity: 0.75; font-size: 14px; }
-.lizard {
-  border: 0;
-  background: transparent;
-  font-size: 140px;
-  line-height: 1;
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.35;
+  mask-image: radial-gradient(circle at 50% 45%, #000 0 45%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0 45%, transparent 70%);
+  pointer-events: none;
+}
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+  padding: 56px 22px 40px;
+  gap: 18px;
+}
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: 44px;
+  letter-spacing: 0.2px;
+}
+.sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  letter-spacing: 1.2px;
+  opacity: 0.7;
+}
+.hint {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  opacity: 0.6;
+}
+.button {
+  width: clamp(240px, 64vw, 330px);
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 0;
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.45));
-  transition: transform 0.15s ease, filter 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-@media (hover: hover) { .lizard:hover { transform: scale(1.12); } }
-.lizard:active { transform: scale(0.96); }
-.lizard.pop { animation: pop 0.18s ease; }
-@keyframes pop {
-  0% { transform: scale(1); }
-  55% { transform: scale(1.18); }
-  100% { transform: scale(0.98); }
+.button::before {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  border-radius: 999px;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+  background-size: 14px 14px;
+  opacity: 0.35;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: radial-gradient(circle, #000 0 52%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, #000 0 52%, transparent 72%);
 }
+.icon { font-size: clamp(44px, 10vw, 64px); }
+@media (hover: hover) {
+  .button:hover { transform: scale(1.03); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.1); }
+}
+.button:active { transform: scale(0.98); }
+.button.pop { animation: pop 0.18s ease; }
+@keyframes pop { 0% { transform: scale(1); } 60% { transform: scale(1.05); } 100% { transform: scale(0.985); } }
