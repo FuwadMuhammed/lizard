@@ -14,11 +14,38 @@ function fallbackLizardBeep() {
   o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.24);
 }
 
+let pendingPlays = 0;
+let isPlaying = false;
+
+function playNext() {
+  if (isPlaying || pendingPlays <= 0) return;
+  isPlaying = true;
+  pendingPlays -= 1;
+
+  audio.currentTime = 0;
+  audio.play().catch(() => {
+    fallbackLizardBeep();
+    setTimeout(() => {
+      isPlaying = false;
+      playNext();
+    }, 260);
+  });
+}
+
+audio.addEventListener("ended", () => {
+  isPlaying = false;
+  playNext();
+});
+
 lizard.addEventListener("click", () => {
   lizard.classList.remove("pop");
   lizard.offsetWidth;
   lizard.classList.add("pop");
 
-  audio.currentTime = 0;
-  audio.play().catch(fallbackLizardBeep);
+  pendingPlays += 1;
+  localStorage.setItem(
+    "lizard_clicks",
+    String((Number(localStorage.getItem("lizard_clicks")) || 0) + 1),
+  );
+  playNext();
 });
