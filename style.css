@@ -103,7 +103,7 @@ h1 {
   mask-image: radial-gradient(circle, transparent 0 22%, #000 44%, transparent 72%);
   -webkit-mask-image: radial-gradient(circle, transparent 0 22%, #000 44%, transparent 72%);
 }
-.icon { font-size: clamp(44px, 10vw, 64px); }
+.icon { width: clamp(44px, 10vw, 64px); height: auto; display: block; }
 @media (hover: hover) {
   .button:hover { transform: scale(1.03); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.1); }
 }
