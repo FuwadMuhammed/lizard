@@ -1,4 +1,5 @@
 const lizard = document.getElementById("lizard");
+const easter = document.getElementById("easter");
 const audio = new Audio("lizard.mp3");
 audio.preload = "auto";
 
@@ -37,15 +38,24 @@ audio.addEventListener("ended", () => {
   playNext();
 });
 
+let easterTimer = null;
+function triggerEaster() {
+  if (!easter) return;
+  if (easterTimer) clearTimeout(easterTimer);
+  easter.classList.remove("show");
+  easter.offsetWidth;
+  easter.classList.add("show");
+  easterTimer = setTimeout(() => easter.classList.remove("show"), 2000);
+}
+
 lizard.addEventListener("click", () => {
   lizard.classList.remove("pop");
   lizard.offsetWidth;
   lizard.classList.add("pop");
 
   pendingPlays += 1;
-  localStorage.setItem(
-    "lizard_clicks",
-    String((Number(localStorage.getItem("lizard_clicks")) || 0) + 1),
-  );
+  const clicks = (Number(localStorage.getItem("lizard_clicks")) || 0) + 1;
+  localStorage.setItem("lizard_clicks", String(clicks));
+  if (clicks % 10 === 0) triggerEaster();
   playNext();
 });
