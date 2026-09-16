@@ -59,57 +59,61 @@ h1 {
   letter-spacing: 1.6px;
   opacity: 0.6;
 }
-.button {
-  width: clamp(240px, 64vw, 330px);
-  aspect-ratio: 1 / 1;
-  border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.08);
+.counter {
+  margin: 2px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+.Button {
+  --size: clamp(220px, 58vw, 300px);
+  width: var(--size);
+  height: var(--size);
+  perspective: 600px;
+}
+.Button button { border-radius: 50%; }
+
+#lizard {
   position: relative;
-  z-index: 0;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 18px 0 #750014;
+  background: radial-gradient(ellipse at center, #d60d2e 0%, #c20020 100%);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transform: rotateX(30deg) translateY(0);
+  cursor: pointer;
+  -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-.button:focus { outline: none; }
-.button:focus-visible { outline: 2px solid rgba(0, 0, 0, 0.25); outline-offset: 6px; }
-.button::before {
-  content: "";
-  position: absolute;
-  inset: -22%;
-  border-radius: 999px;
-  background-image: radial-gradient(rgba(0, 0, 0, 0.065) 2.2px, transparent 2.4px);
-  background-size: 18px 18px;
-  opacity: 0.12;
-  z-index: -1;
+#lizard:focus { outline: none; }
+#lizard:focus-visible { filter: brightness(1.1); }
+
+#lizard.is-pressed {
+  box-shadow: 0 3px 0 #423847;
+  background: radial-gradient(ellipse at center, #ff002b 0%, #ed0028 100%);
+  transform: rotateX(30deg) translateY(15px);
+  transition: transform 0.05s ease, box-shadow 0.05s ease;
+}
+
+.icon {
+  position: relative;
+  width: 40%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  transform: translate3d(0, 0, 0);
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.28));
   pointer-events: none;
-  mask-image: radial-gradient(circle, #000 0 32%, transparent 58%);
-  -webkit-mask-image: radial-gradient(circle, #000 0 32%, transparent 58%);
 }
-.button::after {
-  content: "";
-  position: absolute;
-  inset: -22%;
-  border-radius: 999px;
-  background-image: radial-gradient(rgba(0, 0, 0, 0.055) 1.1px, transparent 1.3px);
-  background-size: 12px 12px;
-  opacity: 0.12;
-  z-index: -1;
-  pointer-events: none;
-  mask-image: radial-gradient(circle, transparent 0 22%, #000 44%, transparent 72%);
-  -webkit-mask-image: radial-gradient(circle, transparent 0 22%, #000 44%, transparent 72%);
-}
-.icon { width: clamp(44px, 10vw, 64px); height: auto; display: block; }
-@media (hover: hover) {
-  .button:hover { transform: scale(1.03); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.1); }
-}
-.button:active { transform: scale(0.98); }
-.button.pop { animation: pop 0.18s ease; }
-@keyframes pop { 0% { transform: scale(1); } 60% { transform: scale(1.05); } 100% { transform: scale(0.985); } }
 
 .easter {
   position: fixed;
@@ -126,8 +130,7 @@ h1 {
 .easter.show { transform: translate(10%, 10%); }
 
 @media (max-width: 360px) and (max-height: 360px) {
-  .top, .hint { display: none; }
+  .top, .hint, .counter { display: none; }
   .app { grid-template-rows: 1fr; padding: 10px; gap: 0; }
-  .button { width: min(92vmin, 100%); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.07); }
-  .button::before, .button::after { inset: -14%; opacity: 0.09; }
+  .Button { --size: min(80vmin, 100%); }
 }
