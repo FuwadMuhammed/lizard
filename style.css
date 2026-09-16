@@ -59,13 +59,6 @@ h1 {
   letter-spacing: 1.6px;
   opacity: 0.6;
 }
-.counter {
-  margin: 2px 0 0;
-  font-size: 12px;
-  letter-spacing: 0.8px;
-  opacity: 0.55;
-  font-variant-numeric: tabular-nums;
-}
 .Button {
   --size: clamp(220px, 58vw, 300px);
   width: var(--size);
@@ -130,7 +123,7 @@ h1 {
 .easter.show { transform: translate(10%, 10%); }
 
 @media (max-width: 360px) and (max-height: 360px) {
-  .top, .hint, .counter { display: none; }
+  .top, .hint { display: none; }
   .app { grid-template-rows: 1fr; padding: 10px; gap: 0; }
   .Button { --size: min(80vmin, 100%); }
 }
