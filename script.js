@@ -6,27 +6,38 @@ const audio = new Audio("lizard.mp3");
 audio.preload = "auto";
 
 const COUNTER_BASE = "https://api.counterapi.dev/v2/sunaina-sunainas-team-5548/first-counter-5548";
+const COUNTER_CACHE_KEY = "lizardPressCount";
 
-let displayedCount = 0;
+function readCachedCount() {
+  const cached = Number(localStorage.getItem(COUNTER_CACHE_KEY));
+  return Number.isFinite(cached) ? cached : 0;
+}
+
+let displayedCount = readCachedCount();
 
 function formatCount(n) {
   return new Intl.NumberFormat("en-US").format(n);
 }
 
 function setCount(n) {
+  if (n < displayedCount) return; // the API's counts are cache-buffered and can briefly lag — never show a lower number than we already have
   displayedCount = n;
   countEl.textContent = formatCount(n);
   countLabelEl.textContent = n === 1 ? "time" : "times";
+  try {
+    localStorage.setItem(COUNTER_CACHE_KEY, String(n));
+  } catch (err) {
+    // Storage unavailable (private browsing, etc.) — display still works, just won't persist.
+  }
 }
 
-async function syncCount(force) {
+async function syncCount() {
   try {
     const res = await fetch(`${COUNTER_BASE}/stats`);
     const json = await res.json();
-    const serverCount = json.data.up_count;
-    if (force || serverCount > displayedCount) setCount(serverCount);
+    setCount(json.data.up_count);
   } catch (err) {
-    // Counter API unreachable — keep showing the local count.
+    // Counter API unreachable — keep showing the local/cached count.
   }
 }
 
@@ -35,8 +46,10 @@ function bumpCount() {
   fetch(`${COUNTER_BASE}/up`).catch(() => {});
 }
 
-syncCount(true);
-setInterval(() => syncCount(false), 20000);
+countEl.textContent = formatCount(displayedCount);
+countLabelEl.textContent = displayedCount === 1 ? "time" : "times";
+syncCount();
+setInterval(syncCount, 20000);
 
 function fallbackLizardBeep() {
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
