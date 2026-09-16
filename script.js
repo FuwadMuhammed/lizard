@@ -7,7 +7,7 @@ audio.preload = "auto";
 
 const COUNTER_BASE = "https://api.counterapi.dev/v2/sunaina-sunainas-team-5548/first-counter-5548";
 
-let displayedCount = null;
+let displayedCount = 0;
 
 function formatCount(n) {
   return new Intl.NumberFormat("en-US").format(n);
@@ -19,22 +19,24 @@ function setCount(n) {
   countLabelEl.textContent = n === 1 ? "time" : "times";
 }
 
-async function loadCount() {
+async function syncCount(force) {
   try {
     const res = await fetch(`${COUNTER_BASE}/stats`);
     const json = await res.json();
-    setCount(json.data.up_count);
+    const serverCount = json.data.up_count;
+    if (force || serverCount > displayedCount) setCount(serverCount);
   } catch (err) {
-    countEl.textContent = "0";
+    // Counter API unreachable — keep showing the local count.
   }
 }
 
 function bumpCount() {
-  if (displayedCount !== null) setCount(displayedCount + 1);
+  setCount(displayedCount + 1);
   fetch(`${COUNTER_BASE}/up`).catch(() => {});
 }
 
-loadCount();
+syncCount(true);
+setInterval(() => syncCount(false), 20000);
 
 function fallbackLizardBeep() {
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
